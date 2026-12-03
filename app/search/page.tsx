@@ -1,10 +1,15 @@
 
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import Link from 'next/link'
-import { Search, MapPin, CalendarDays, FolderOpen, Loader2 } from 'lucide-react'
+import {
+  Search,
+  MapPin,
+  CalendarDays,
+  FolderOpen,
+  Loader2,
+} from 'lucide-react'
 
 type SearchResult = {
   id: string
@@ -29,7 +34,7 @@ type SearchResponse = {
   results: SearchResult[]
 }
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams()
   const query = searchParams.get('q') || ''
 
@@ -87,9 +92,21 @@ export default function SearchPage() {
   }, [query])
 
   const categories = [
-    { name: 'نیازهای مردمی', value: 'نیاز مردمی', count: data?.counts.needs ?? 0 },
-    { name: 'پروژه‌ها', value: 'پروژه', count: data?.counts.projects ?? 0 },
-    { name: 'فرصت‌های همکاری', value: 'فرصت همکاری', count: data?.counts.opportunities ?? 0 },
+    {
+      name: 'نیازهای مردمی',
+      value: 'نیاز مردمی',
+      count: data?.counts.needs ?? 0,
+    },
+    {
+      name: 'پروژه‌ها',
+      value: 'پروژه',
+      count: data?.counts.projects ?? 0,
+    },
+    {
+      name: 'فرصت‌های همکاری',
+      value: 'فرصت همکاری',
+      count: data?.counts.opportunities ?? 0,
+    },
   ]
 
   return (
@@ -99,6 +116,7 @@ export default function SearchPage() {
           <h1 className="text-2xl font-black sm:text-3xl">
             نتایج جست‌وجو
           </h1>
+
           <p className="mt-3 text-sm text-muted-foreground">
             نتایج مرتبط با عبارت «{query}»
           </p>
@@ -107,6 +125,7 @@ export default function SearchPage() {
         <form action="/search" method="GET" className="mb-8 flex gap-2">
           <div className="flex flex-1 items-center gap-2 rounded-xl border bg-card px-4">
             <Search size={19} className="text-muted-foreground" />
+
             <input
               type="search"
               name="q"
@@ -114,6 +133,7 @@ export default function SearchPage() {
               placeholder="چه چیزی جست‌وجو می‌کنید؟"
               className="min-w-0 flex-1 bg-transparent py-4 text-sm outline-none"
               required
+              maxLength={100}
             />
           </div>
 
@@ -152,7 +172,10 @@ export default function SearchPage() {
                   key={category.value}
                   className="rounded-xl border bg-card px-4 py-3 text-sm"
                 >
-                  <span className="font-bold">{category.name}</span>
+                  <span className="font-bold">
+                    {category.name}
+                  </span>
+
                   <span className="mr-2 text-muted-foreground">
                     ({category.count})
                   </span>
@@ -170,9 +193,11 @@ export default function SearchPage() {
                   size={42}
                   className="mx-auto mb-4 text-muted-foreground"
                 />
+
                 <h2 className="font-bold">
                   نتیجه‌ای پیدا نشد
                 </h2>
+
                 <p className="mt-2 text-sm text-muted-foreground">
                   عبارت دیگری را امتحان کنید.
                 </p>
@@ -191,6 +216,7 @@ export default function SearchPage() {
 
                       <span className="flex items-center gap-1 text-xs text-muted-foreground">
                         <CalendarDays size={14} />
+
                         {new Date(item.createdAt).toLocaleDateString('fa-IR')}
                       </span>
                     </div>
@@ -206,6 +232,7 @@ export default function SearchPage() {
                     {(item.province || item.city) && (
                       <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
                         <MapPin size={15} />
+
                         {[item.province, item.city]
                           .filter(Boolean)
                           .join('، ')}
@@ -231,5 +258,22 @@ export default function SearchPage() {
         )}
       </div>
     </main>
+  )
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <main
+          className="container-site min-h-screen py-20 text-center"
+          dir="rtl"
+        >
+          در حال آماده‌سازی صفحه جست‌وجو...
+        </main>
+      }
+    >
+      <SearchContent />
+    </Suspense>
   )
 }
