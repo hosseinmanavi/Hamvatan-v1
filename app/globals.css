@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-vazirmatn), sans-serif;
+  --font-serif: var(--font-vazirmatn), sans-serif;
+  --font-mono: monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --radius: 0.75rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f3f7fc;
+  --foreground: #10234a;
+  --card: #ffffff;
+  --card-foreground: #10234a;
+  --primary: #0647a5;
+  --primary-foreground: #ffffff;
+  --secondary: #0b234d;
+  --secondary-foreground: #ffffff;
+  --muted: #dceafa;
+  --muted-foreground: #52637c;
+  --accent: #3ee941;
+  --accent-foreground: #0b234d;
+  --border: #dce5f1;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+}
+
+.skip-link { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 100; padding: 0.75rem 1rem; background: var(--card); color: var(--foreground); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+.container-site { width: 100%; padding-inline: clamp(1.5rem, 5vw, 6rem); margin-inline: auto; }
+.nav-link { color: var(--muted-foreground); transition: color 160ms ease; }
+.nav-link:hover { color: var(--primary); }
+.site-header { position: relative; z-index: 20; }
+.hero-overlay { background: linear-gradient(180deg, rgba(11, 35, 77, 0.45), rgba(11, 35, 77, 0.18) 55%, rgba(11, 35, 77, 0.44)); }
+.map-preview { background-color: var(--muted); background-image: linear-gradient(135deg, var(--background), var(--muted)); }
+.persian-callout { background-image: linear-gradient(90deg, rgba(7, 26, 49, 0.8), rgba(7, 26, 49, 0.9)), url('/persian-hero-background.png'); background-size: cover; background-position: center; }
+.section-eyebrow { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--primary); font-size: 0.875rem; font-weight: 700; }
+.section-eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: var(--accent); }
+.mobile-menu summary::-webkit-details-marker { display: none; }
+@media (max-width: 767px) { .container-site { padding-inline: 1.25rem; } .hero-overlay { background: rgba(11, 35, 77, 0.56); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+
+/* Hamvatan Mapbox */
+
+.hamvatan-map-marker {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1554a5;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 12px rgba(15, 40, 75, 0.3);
+  cursor: pointer;
+}
+
+.hamvatan-map-marker-inner {
+  width: 9px;
+  height: 9px;
+  background: #e9b83f;
+  border-radius: 50%;
+}
+
+.hamvatan-map-popup {
+  direction: rtl;
+  text-align: right;
+  font-family: inherit;
+  color: #172b4d;
+  padding: 5px;
+}
+
+.hamvatan-map-popup strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.hamvatan-map-popup p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.hamvatan-map-popup span {
+  display: inline-block;
+  color: #1554a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mapboxgl-popup-content {
+  border-radius: 13px !important;
+  padding: 13px !important;
+  box-shadow: 0 8px 30px rgba(15, 40, 75, 0.14) !important;
+}
+
+.mapboxgl-popup-close-button {
+  left: 7px;
+  right: auto;
+  font-size: 18px;
+}
+
+.red {
+  color: rgb(240, 80, 80);
+}
