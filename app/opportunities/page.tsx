@@ -3,6 +3,10 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 
+
+
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
 const typeLabels: Record<string, string> = {
   EVENT: 'رویداد و برنامه',
   VOLUNTEER: 'جذب داوطلب',
