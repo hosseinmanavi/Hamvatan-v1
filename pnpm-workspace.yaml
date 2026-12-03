@@ -3,9 +3,20 @@ pmOnFail: ignore
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
+  - mapbox-gl@3.36.1
 
 packages:
   - '.'
 
+
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+
 onlyBuiltDependencies:
   - sharp
+
+ 
+
+
+ 
