@@ -8,12 +8,11 @@ const globalForPrisma = globalThis as unknown as {
 
 function createClient() {
   const ca = process.env.DATABASE_CA_CERT
+  const connectionString = process.env.DATABASE_URL
 
   if (!ca) {
     throw new Error('DATABASE_CA_CERT environment variable is missing')
   }
-
-  const connectionString = process.env.DATABASE_URL
 
   if (!connectionString) {
     throw new Error('DATABASE_URL environment variable is missing')
@@ -30,9 +29,23 @@ function createClient() {
   return new PrismaClient({ adapter })
 }
 
-export const prisma =
-  globalForPrisma.prisma ?? createClient()
+// فقط هنگام اولین استفاده، اتصال ساخته می‌شود.
+function getPrismaClient() {
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createClient()
+  }
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma
+  return globalForPrisma.prisma
 }
+
+// اجازه نمی‌دهیم هنگام Build اتصال دیتابیس ساخته شود.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, property) {
+    const client = getPrismaClient()
+    const value = Reflect.get(client, property, client)
+
+    return typeof value === 'function'
+      ? value.bind(client)
+      : value
+  },
+})
